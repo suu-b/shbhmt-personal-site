@@ -7,9 +7,9 @@
       "content": "Martin Kleppmann is a computer scientist..."
     },
     {
-      "name": "Another Giant",
-      "description": "Another description",
-      "link": "https://example.com",
+      "name": "Warren Sturgis McCulloch",
+      "description": "Neurophysiologist who proposed the first model of the artificial neuron with Walter Pitts",
+      "link": "https://en.wikipedia.org/wiki/Warren_Sturgis_McCulloch",
       "content": "Their contributions..."
     }
   ]

@@ -11,7 +11,7 @@ const csPosts = activePosts.filter((post) =>
   post.data.tags?.some((tag: string) => {
     const lowerTag = tag.toLowerCase();
     return lowerTag === "computer-science";
-  })
+  }),
 );
 
 const sortedPosts = csPosts.sort(
@@ -19,7 +19,8 @@ const sortedPosts = csPosts.sort(
 );
 
 const giants = await getCollection("giants");
-const csGiants = (giants.find(g => g.id === 'computer-science')?.data || []) as Array<{
+const csGiants = (giants.find((g) => g.id === "computer-science")?.data ||
+  []) as Array<{
   name: string;
   description: string;
   link?: string;
@@ -62,51 +63,65 @@ function formatDate(date: Date) {
         <path
           stroke-linecap="round"
           stroke-linejoin="round"
-          d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+          d="M10 19l-7-7m0 0l7-7m-7 7h18"
+        ></path>
       </svg>
       Back
     </a>
 
     <Thumbnail
-        src={bg}
-        alt="Crayons"
-        subtitle="I chose to represent Computer Science with crayons - because I really think that it helped me realize that I can create. Personally, it is just like a set of crayons, it is upon the creator to make an intent, pick the correct crayons, and paint a beautiful painting! I want to have a more artistic approach to this field."
-      />
+      src={bg}
+      alt="Crayons"
+      subtitle="I chose to represent Computer Science with crayons - because I really think that it helped me realize that I can create. Personally, it is just like a set of crayons, it is upon the creator to make an intent, pick the correct crayons, and paint a beautiful painting! I want to have a more artistic approach to this field."
+    />
     <h1 class="text-3xl text-slate-200 font-bold mb-3">Computer Science</h1>
-    <p class="text-lg sm:text-xl text-slate-300 mb-6">As of now, most of my day is actually Computer Science, specifically, CS Engineering. Throughout the day, I am either doing my work or looking for gaps in my knowledge (which are many) to fill by learning. As I plan to have a long term engagement with this field, I keep on exploring what I can do. This page is a collection of that.</p>
+    <p class="text-lg sm:text-xl text-slate-300 mb-6">
+      As of now, most of my day is actually Computer Science, specifically, CS
+      Engineering. Throughout the day, I am either doing my work or looking for
+      gaps in my knowledge (which are many) to fill by learning. As I plan to
+      have a long term engagement with this field, I keep on exploring what I
+      can do. This page is a collection of that.
+    </p>
 
     <!-- ROLL OUT ONCE GIANTS LIST IS FINALIZED -->
-    <!-- {csGiants.length > 0 && (
+    {csGiants.length > 0 && (
       <div>
-        <p class="text-lg sm:text-xl text-slate-300"><i>...by standing on the shoulders of Giants</i> is a phrase attributed to Newton, and I firmly believe in it. These are some of the <i>Giants</i> of Computer Science I look up to:</p>
+        <p class="text-lg sm:text-xl text-slate-300 mb-2">
+          <a
+            class="link-dotted"
+            href="https://en.wikipedia.org/wiki/Standing_on_the_shoulders_of_giants"
+          >
+            ...by standing on the shoulders of Giants
+          </a>{" "}
+          is a phrase attributed to Newton, and I firmly believe in it. These
+          are some of the <i>Giants</i> of Computer Science I look up to:
+        </p>
         <div class="relative">
           <p class="text-lg sm:text-xl text-slate-200 font-serif">
-            {
-              csGiants.map((giant, index) => (
-                <>
-                  <span
-                    class="link-dotted text-slate-200 hover:text-slate-100 giant-link cursor-pointer"
-                    data-giant-name={giant.name}
-                    data-giant-description={giant.description || ''}
-                    data-giant-content={giant.content || ''}
-                    data-giant-link={giant.link || ''}
-                  >
-                    {giant.name}
-                  </span>
-                  {index < csGiants.length - 1 && <span>, </span>}
-                </>
-              ))
-            }
+            {csGiants.map((giant, index) => (
+              <>
+                <span
+                  class="link-dotted text-slate-200 hover:text-slate-100 giant-link cursor-pointer"
+                  data-giant-name={giant.name}
+                  data-giant-description={giant.description || ""}
+                  data-giant-content={giant.content || ""}
+                  data-giant-link={giant.link || ""}
+                >
+                  {giant.name}
+                </span>
+                {index < csGiants.length - 1 && <span>, </span>}
+              </>
+            ))}
           </p>
         </div>
       </div>
-    )} -->
+    )}
 
-    <h3 class="text-2xl text-slate-300 mt-6 mb-5 text-center font-semibold">Latest</h3>
+    <h3 class="text-2xl text-slate-300 mt-6 mb-5 text-center font-semibold">
+      Latest
+    </h3>
 
-    <div
-      class="mb-6 flex flex-col sm:flex-row gap-4 items-center justify-between"
-    >
+    <div class="mb-6 flex flex-col sm:flex-row gap-4 items-center justify-between">
       <!-- Search Box -->
       <div class="flex items-center gap-2 flex-1 w-full">
         <div class="relative flex-1 w-full">
@@ -139,58 +154,58 @@ function formatDate(date: Date) {
       </div>
 
       <!-- See All Link -->
-      <a href="/articles?tags=computer-science" class="btn-primary"> See All </a>
+      <a href="/articles?tags=computer-science" class="btn-primary">
+        {" "}
+        See All{" "}
+      </a>
     </div>
 
     <!-- Articles List -->
     <div id="articles-list" class="flex flex-col">
-      {
-        sortedPosts.map((post, index) => {
-          return (
-            <div
-              class={`post-list-item relative group ${
-                index < sortedPosts.length - 1
-                  ? "border-b border-[#2D3033]"
-                  : ""
-              }`}
-            >
-              <h3 class="list-item-title">
-                <a
-                  href={`/articles/${post.id}`}
-                  class="after:absolute after:inset-0 after:z-0"
-                >
-                  {post.data.title}
-                </a>
-              </h3>
-              <p class="list-item-desc">{post.data.description}</p>
-              <div class="list-item-meta">
-                <span class="text-sm text-slate-500">
-                  {formatDate(post.data.date)}
-                </span>
-                {post.data.tags &&
-                  post.data.tags.map((tag) => (
-                    <a
-                      href={`/articles?tags=${tag}`}
-                      class="badge-tag relative z-10 hover:text-slate-300 hover:border-slate-500 transition-colors"
-                    >
-                      {tag}
-                    </a>
-                  ))}
-              </div>
+      {sortedPosts.map((post, index) => {
+        return (
+          <div
+            class={`post-list-item relative group ${
+              index < sortedPosts.length - 1 ? "border-b border-[#2D3033]" : ""
+            }`}
+          >
+            <h3 class="list-item-title">
+              <a
+                href={`/articles/${post.id}`}
+                class="after:absolute after:inset-0 after:z-0"
+              >
+                {post.data.title}
+              </a>
+            </h3>
+            <p class="list-item-desc">{post.data.description}</p>
+            <div class="list-item-meta">
+              <span class="text-sm text-slate-500">
+                {formatDate(post.data.date)}
+              </span>
+              {post.data.tags &&
+                post.data.tags.map((tag) => (
+                  <a
+                    href={`/articles?tags=${tag}`}
+                    class="badge-tag relative z-10 hover:text-slate-300 hover:border-slate-500 transition-colors"
+                  >
+                    {tag}
+                  </a>
+                ))}
             </div>
-          );
-        })
-      }
+          </div>
+        );
+      })}
     </div>
 
     <!-- Projects Section -->
     {activeProjects.length > 0 && (
       <div class="mt-16">
-        <h3 class="text-2xl text-slate-300 text-center font-semibold">Projects</h3>
+        <h3 class="text-2xl text-slate-300 text-center font-semibold">
+          Projects
+        </h3>
         <div class="flex flex-col items-center">
-          {
-            activeProjects.map((project, index) => {
-              return (
+          {activeProjects.map((project, index) => {
+            return (
               <div
                 class={`post-list-item relative group w-full sm:w-[70%] ${
                   index < activeProjects.length - 1
@@ -242,28 +257,34 @@ function formatDate(date: Date) {
                     </a>
                   )}
                 </h3>
-                {project.data.techStack && project.data.techStack.length > 0 && (
-                  <div class="list-item-meta">
-                    {project.data.techStack.map((tech) => (
-                      <span class="badge-tag hover:text-slate-300 hover:border-slate-500 transition-colors">
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                )}
+                {project.data.techStack &&
+                  project.data.techStack.length > 0 && (
+                    <div class="list-item-meta">
+                      {project.data.techStack.map((tech) => (
+                        <span class="badge-tag hover:text-slate-300 hover:border-slate-500 transition-colors">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 <p class="list-item-desc mt-6">{project.data.description}</p>
               </div>
             );
-            })
-          }
+          })}
         </div>
       </div>
     )}
 
     <!-- Giant Popup -->
-    <div id="giant-popup" class="fixed bg-[#0a0a0a] rounded-lg shadow-xl p-5 max-w-md min-w-[280px] sm:min-w-[300px] min-h-[150px] z-50 text-slate-200 left-4 right-4 sm:left-auto sm:right-auto">
+    <div
+      id="giant-popup"
+      class="fixed bg-[#0a0a0a] rounded-lg shadow-xl p-5 max-w-md min-w-[280px] sm:min-w-[300px] min-h-[150px] z-50 text-slate-200 left-4 right-4 sm:left-auto sm:right-auto"
+    >
       <p id="popup-description" class="text-slate-400 text-lg mb-4"></p>
-      <p id="popup-content" class="leading-relaxed text-justify text-lg text-slate-300 mb-5"></p>
+      <p
+        id="popup-content"
+        class="leading-relaxed text-justify text-lg text-slate-300 mb-5"
+      ></p>
       <p class="leading-relaxed text-justify text-lg text-slate-300">
         Know more{" "}
         <a
@@ -279,29 +300,30 @@ function formatDate(date: Date) {
     </div>
 
     <script is:inline>
-      document.addEventListener('DOMContentLoaded', () => {
-        const popup = document.getElementById('giant-popup');
-        const popupDescription = document.getElementById('popup-description');
-        const popupContent = document.getElementById('popup-content');
-        const popupLink = document.getElementById('popup-link');
-        const giantLinks = document.querySelectorAll('.giant-link');
+      document.addEventListener("DOMContentLoaded", () => {
+        const popup = document.getElementById("giant-popup");
+        const popupDescription = document.getElementById("popup-description");
+        const popupContent = document.getElementById("popup-content");
+        const popupLink = document.getElementById("popup-link");
+        const giantLinks = document.querySelectorAll(".giant-link");
 
         let hideTimeout = null;
 
         function showPopup(element) {
-          const description = element.getAttribute('data-giant-description');
-          const content = element.getAttribute('data-giant-content');
-          const link = element.getAttribute('data-giant-link');
+          const description = element.getAttribute("data-giant-description");
+          const content = element.getAttribute("data-giant-content");
+          const link = element.getAttribute("data-giant-link");
 
-          if (popupDescription) popupDescription.textContent = `“${description}”`;
-          if (popupContent) popupContent.textContent = content || '';
+          if (popupDescription)
+            popupDescription.textContent = `“${description}”`;
+          if (popupContent) popupContent.textContent = content || "";
 
           if (popupLink) {
             if (link) {
               popupLink.href = link;
-              popupLink.classList.remove('hidden');
+              popupLink.classList.remove("hidden");
             } else {
-              popupLink.classList.add('hidden');
+              popupLink.classList.add("hidden");
             }
           }
 
@@ -309,14 +331,14 @@ function formatDate(date: Date) {
           if (popup) {
             const isMobile = window.innerWidth < 640;
             if (isMobile) {
-              popup.style.left = 'auto';
-              popup.style.right = 'auto';
+              popup.style.left = "auto";
+              popup.style.right = "auto";
               popup.style.top = `${rect.bottom + 8}px`;
             } else {
               popup.style.left = `${rect.left}px`;
               popup.style.top = `${rect.bottom + 8}px`;
             }
-            popup.classList.remove('hidden');
+            popup.classList.remove("hidden");
           }
 
           if (hideTimeout) {
@@ -327,23 +349,23 @@ function formatDate(date: Date) {
 
         function hidePopup() {
           hideTimeout = window.setTimeout(() => {
-            if (popup) popup.classList.add('hidden');
+            if (popup) popup.classList.add("hidden");
           }, 200);
         }
 
         giantLinks.forEach((link) => {
-          link.addEventListener('mouseenter', () => showPopup(link));
-          link.addEventListener('mouseleave', hidePopup);
+          link.addEventListener("mouseenter", () => showPopup(link));
+          link.addEventListener("mouseleave", hidePopup);
         });
 
         if (popup) {
-          popup.addEventListener('mouseenter', () => {
+          popup.addEventListener("mouseenter", () => {
             if (hideTimeout) {
               clearTimeout(hideTimeout);
               hideTimeout = null;
             }
           });
-          popup.addEventListener('mouseleave', hidePopup);
+          popup.addEventListener("mouseleave", hidePopup);
         }
       });
     </script>
