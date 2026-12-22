@@ -143,21 +143,22 @@ function formatDate(date: Date) {
     </div>
 
     <!-- Selected Active Tags Row -->
-    <div id="active-tags-container" class="flex flex-wrap gap-2 mb-6 hidden">
+    <div id="active-tags-container" class="flex flex-wrap gap-2.5 mb-6 hidden">
       <!-- Active tag pills will be dynamically generated here -->
     </div>
 
     <!-- Empty State -->
     <div
       id="empty-state"
-      class="hidden text-center py-20 border border-dashed border-[#2D3033] rounded-lg"
+      class="hidden text-center px-8 py-28 mt-6 border border-dashed border-[#2D3033] rounded-lg"
     >
-      <p class="text-lg text-slate-500 font-light">
+      <p class="text-slate-400 font-light">
         No articles match your selected tag filters.
       </p>
       <button
         id="clear-filters-btn"
-        class="mt-4 text-sm underline text-slate-400 hover:text-slate-200 transition-colors"
+        type="button"
+        class="mt-6 text-base cursor-pointer underline decoration-dotted underline-offset-4 text-slate-400 hover:text-slate-200 transition-colors"
       >
         Clear all filters
       </button>
@@ -182,7 +183,7 @@ function formatDate(date: Date) {
                 </a>
               </h3>
               <p class="list-item-desc">{post.data.description}</p>
-              <div class="list-item-meta">
+              <div class="list-item-meta flex-wrap">
                 <span class="text-sm text-slate-500">
                   {formatDate(post.data.date)}
                 </span>
@@ -190,7 +191,7 @@ function formatDate(date: Date) {
                   post.data.tags.map((tag) => (
                     <a
                       href={`/articles?tags=${tag}`}
-                      class="badge-tag relative z-10 select-tag-badge cursor-pointer hover:text-slate-300 hover:border-slate-500 transition-colors"
+                      class="relative z-10 select-tag-badge inline-flex items-center px-3.5 py-1.5 rounded-md bg-[#161616] hover:bg-[#202020] text-base text-slate-400 hover:text-slate-200 cursor-pointer transition-colors"
                       data-tag={tag}
                     >
                       {tag}
@@ -418,13 +419,20 @@ function formatDate(date: Date) {
       activeTagsContainer.innerHTML = "";
 
       activeTags.forEach((tag) => {
-        const pill = document.createElement("span");
+        const pill = document.createElement("button");
+        pill.type = "button";
         pill.className =
-          "badge-tag relative z-10 cursor-pointer flex items-center gap-1.5 hover:text-slate-300 hover:border-slate-500 transition-all";
-        pill.innerHTML = `
-          ${tag}
-          <span class="remove-tag text-xs font-bold text-slate-500 hover:text-slate-300">×</span>
-        `;
+          "group relative z-10 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-md bg-[#161616] hover:bg-[#202020] text-base text-slate-400 hover:text-slate-200 cursor-pointer transition-colors";
+
+        const text = document.createElement("span");
+        text.textContent = tag;
+        pill.appendChild(text);
+
+        const close = document.createElement("span");
+        close.className =
+          "text-lg leading-none text-slate-500 group-hover:text-slate-300 transition-colors";
+        close.textContent = "×";
+        pill.appendChild(close);
 
         pill.addEventListener("click", () => {
           removeTagFilter(tag);
@@ -434,16 +442,22 @@ function formatDate(date: Date) {
       });
 
       if (searchQuery) {
-        const searchPill = document.createElement("span");
+        const searchPill = document.createElement("button");
+        searchPill.type = "button";
         searchPill.className =
-          "badge-tag relative z-10 cursor-pointer flex items-center gap-1.5 hover:text-slate-200 hover:border-slate-400 transition-all border-slate-500 text-slate-300 bg-[#202020]";
-        searchPill.innerHTML = `
-          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-          </svg>
-          <span class="max-w-[120px] truncate">"${searchQuery}"</span>
-          <span class="remove-tag text-sm font-bold text-slate-500 hover:text-slate-300 transition-colors ml-0.5">×</span>
-        `;
+          "group relative z-10 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-md bg-[#202020] hover:bg-[#282828] text-base text-slate-400 hover:text-slate-200 cursor-pointer transition-colors";
+        searchPill.innerHTML = `<svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>`;
+
+        const text = document.createElement("span");
+        text.className = "max-w-[180px] truncate";
+        text.textContent = `"${searchQuery}"`;
+        searchPill.appendChild(text);
+
+        const close = document.createElement("span");
+        close.className =
+          "text-lg leading-none text-slate-500 group-hover:text-slate-300 transition-colors";
+        close.textContent = "×";
+        searchPill.appendChild(close);
 
         searchPill.addEventListener("click", () => {
           searchQuery = "";

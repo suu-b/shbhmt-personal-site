@@ -1,0 +1,32 @@
+---
+interface Props {
+  videoId: string;
+  title: string;
+  width?: string;
+  height?: string;
+  class?: string;
+}
+
+const {
+  videoId,
+  title,
+  width = "w-full",
+  height,
+  class: className = "",
+} = Astro.props;
+
+const sizeClasses = height ? `${width} ${height}` : `${width} aspect-video`;
+---
+
+<div class={`${sizeClasses} overflow-hidden rounded-lg ${className}`.trim()}>
+  <iframe
+    class="w-full h-full"
+    src={`https://www.youtube.com/embed/${videoId}`}
+    title={title}
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen
+    loading="lazy"
+  ></iframe>
+</div>

@@ -163,7 +163,7 @@ function formatDate(date: Date) {
                 </a>
               </h3>
               <p class="list-item-desc">{post.data.description}</p>
-              <div class="list-item-meta">
+              <div class="list-item-meta flex-wrap">
                 <span class="text-sm text-slate-500">
                   {formatDate(post.data.date)}
                 </span>
@@ -171,7 +171,7 @@ function formatDate(date: Date) {
                   post.data.tags.map((tag) => (
                     <a
                       href={`/articles?tags=${tag}`}
-                      class="badge-tag relative z-10 hover:text-slate-300 hover:border-slate-500 transition-colors"
+                      class="relative z-10 inline-flex items-center px-3.5 py-1.5 rounded-md bg-[#161616] hover:bg-[#202020] text-base text-slate-400 hover:text-slate-200 cursor-pointer transition-colors"
                     >
                       {tag}
                     </a>
@@ -243,9 +243,9 @@ function formatDate(date: Date) {
                   )}
                 </h3>
                 {project.data.techStack && project.data.techStack.length > 0 && (
-                  <div class="list-item-meta">
+                  <div class="list-item-meta flex-wrap">
                     {project.data.techStack.map((tech) => (
-                      <span class="badge-tag hover:text-slate-300 hover:border-slate-500 transition-colors">
+                      <span class="inline-flex items-center px-3.5 py-1.5 rounded-md bg-[#161616] text-base text-slate-400">
                         {tech}
                       </span>
                     ))}

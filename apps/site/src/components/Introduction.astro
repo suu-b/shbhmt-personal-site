@@ -1,15 +1,12 @@
 ---
 import { Image } from "astro:assets";
 import pfp from "../../public/assets/pfp.jpeg";
+import corners from "../../public/assets/corners.png";
 ---
 
-<section
-  class="min-h-screen flex flex-col items-center justify-center text-xl sm:text-2xl md:text-3xl text-[#f3f3f3] text-justify w-full max-w-full md:max-w-[50vw] px-4 mx-auto"
->
+<section class="min-h-screen flex flex-col items-center justify-center text-xl sm:text-2xl md:text-3xl text-[#f3f3f3] text-justify w-full max-w-full md:max-w-[50vw] px-4 mx-auto">
   <div class="w-full sm:w-[80%] md:w-[70%]">
-    <div
-      class="flex flex-col sm:flex-row justify-start items-center sm:items-center gap-4 sm:gap-5 mb-5"
-    >
+    <div class="flex flex-col sm:flex-row justify-start items-center sm:items-center gap-4 sm:gap-5 mb-5">
       <Image
         src={pfp}
         alt="Just Me :D"
@@ -27,31 +24,36 @@ import pfp from "../../public/assets/pfp.jpeg";
       </div>
     </div>
     <p class="text-xl text-slate-300 mb-3">
-      I am still figuring out what I want to do with my life. But given my
-      genuine interest in a lot of subjects, I aspire to deepen my understanding
-      of various fields - a persona which translates to being <a
-        class="link-dotted"
-        href="https://en.wikipedia.org/wiki/Polymath">Polymath</a
-      >. Thus, I aim to produce something meaningful for myself and society.
+      I have a long list of things I'd like to do with my life. But I am still
+      figuring out the order to do them in and with what intensity. Nonetheless,
+      I aspire to deepen my understanding in many of them - a persona which
+      translates to being{" "}
+      <a class="link-dotted" href="https://en.wikipedia.org/wiki/Polymath">
+        Polymath
+      </a>
+      . Thus, I aim to produce something meaningful for myself and society.
     </p>
     <p class="text-xl text-slate-300 mb-3">
-      If you are interested in browsing my endeavors in Computer Science, visit <a
-        class="link-dotted"
-        target="_blank"
-        href="/cs">this page</a
-      >. Visit my résume <a
+      If you are specifically interested in browsing my endeavors in Computer
+      Science, visit{" "}
+      <a class="link-dotted" target="_blank" href="/cs">
+        this page
+      </a>
+      . Visit my résumé{" "}
+      <a
         class="link-dotted"
         href="/assets/shbhmt.pdf"
         target="_blank"
         rel="noopener noreferrer"
       >
         here
-      </a>.
+      </a>
+      .
     </p>
   </div>
 
   <!-- Scroll Down Indicator -->
-  <div class="mt-8">
+  <div class="relative z-10 mt-8">
     <div class="flex flex-col items-center">
       <p class="text-sm text-gray-400">Scroll down</p>
       <svg
@@ -64,7 +66,8 @@ import pfp from "../../public/assets/pfp.jpeg";
         <path
           stroke-linecap="round"
           stroke-linejoin="round"
-          d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+          d="M19 14l-7 7m0 0l-7-7m7 7V3"
+        ></path>
       </svg>
     </div>
   </div>
