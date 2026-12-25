@@ -2,7 +2,7 @@
 title: "On building a Personal Site"
 description: "A Confession and a Justification on building this site"
 date: 2025-09-07
-tags: ["humanities"]
+tags: ["literature-philosophy"]
 draft: false
 ---
 

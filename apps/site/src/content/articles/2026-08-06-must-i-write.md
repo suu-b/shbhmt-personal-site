@@ -2,7 +2,7 @@
 title: "Must I write?"
 description: "'Tis an answer to the question that Rilke asked me"
 date: 2026-08-06
-tags: ["meditation"]
+tags: ["literature-philosophy"]
 draft: false
 ---
 

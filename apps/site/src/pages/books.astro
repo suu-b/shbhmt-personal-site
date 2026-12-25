@@ -1,0 +1,78 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const books = await getCollection("books");
+const sortedBooks = books.sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+
+function formatMonthYear(date: Date) {
+  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
+  const year = date.getUTCFullYear();
+  return `${month}/${year}`;
+}
+
+const booksByYear = new Map<number, typeof sortedBooks>();
+for (const entry of sortedBooks) {
+  const year = entry.data.date.getUTCFullYear();
+  const group = booksByYear.get(year) || [];
+  group.push(entry);
+  booksByYear.set(year, group);
+}
+
+const yearGroups = Array.from(booksByYear.entries()).sort(([a], [b]) => b - a);
+---
+
+<BaseLayout title="Books | Shubham Thakur's personal website">
+  <section class="w-full my-12 font-serif">
+    <!-- Back Link -->
+    <a href="/litphi" class="link-back mb-8">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+        class="w-4 h-4"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M10 19l-7-7m0 0l7-7m-7 7h18"
+        ></path>
+      </svg>
+      Back
+    </a>
+
+    <h1 class="text-3xl text-slate-200 font-bold mb-3">Books</h1>
+    <p class="text-slate-400 italic mb-8">
+      that I have at least a vague memory of reading
+    </p>
+
+    <div class="space-y-8">
+      {yearGroups.map(([year, entries]) => (
+        <div>
+          <h2 class="text-2xl text-slate-300 font-semibold mb-3">{year}</h2>
+          <ul class="list-disc pl-5 space-y-2 font-serif text-xl">
+            {entries.map((entry) => (
+              <li>
+                <a
+                  href={entry.data.link}
+                  class="link-dotted text-slate-200 hover:text-slate-100"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {entry.data.author} - '{entry.data.book}'
+                </a>
+                <span class="text-base text-slate-500 ml-1">
+                  ({formatMonthYear(entry.data.date)})
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

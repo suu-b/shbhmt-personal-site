@@ -1,7 +1,9 @@
 ---
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import allTags from "../../../../shared/config/tags.json";
+import wallflowerLogo from "../../public/assets/wallflower-logo.png";
 
 const posts = await getCollection("articles");
 const activePosts = posts.filter((p) => !p.data.draft);
@@ -22,9 +24,34 @@ function formatDate(date: Date) {
 
   return `${month} ${day}${suffix}, ${year}`;
 }
+
+function getMonthKey(date: Date) {
+  const year = date.getUTCFullYear();
+  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
+  return `${year}-${month}`;
+}
+
+function formatMonthLabel(date: Date) {
+  const month = date.toLocaleString("en-US", {
+    month: "long",
+    timeZone: "UTC",
+  });
+  return `${month} ${date.getUTCFullYear()}`;
+}
+
+const monthMap = new Map<string, string>();
+for (const post of activePosts) {
+  const key = getMonthKey(post.data.date);
+  if (!monthMap.has(key)) {
+    monthMap.set(key, formatMonthLabel(post.data.date));
+  }
+}
+const allMonths = Array.from(monthMap.entries())
+  .sort(([a], [b]) => b.localeCompare(a))
+  .map(([key, label]) => ({ key, label }));
 ---
 
-<BaseLayout title="Articles">
+<BaseLayout title="An Earnest Wallflower -  My Blog">
   <section class="w-full my-12">
     <!-- Back to Preface Link -->
     <a href="/" class="link-back mb-8 text-lg">
@@ -39,22 +66,46 @@ function formatDate(date: Date) {
         <path
           stroke-linecap="round"
           stroke-linejoin="round"
-          d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+          d="M10 19l-7-7m0 0l7-7m-7 7h18"
+        ></path>
       </svg>
       Back
     </a>
 
     <!-- Header -->
     <div class="mb-8 text-center">
-      <h2 class="text-3xl text-slate-200 font-semibold mb-2">Articles</h2>
+      <Image
+        src={wallflowerLogo}
+        alt="Wallflower"
+        class="w-14 sm:w-16 md:w-20 h-auto mx-auto mb-4"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <h2 class="text-3xl text-slate-200 font-semibold mb-2">
+        An Earnest Wallflower
+      </h2>
+      <p class="text-justify mt-3 mb-5">
+        Though I really do not believe much in personality labels, I do find
+        myself close to being a{" "}
+        <a
+          href="https://en.wikipedia.org/wiki/Wallflower_(person)"
+          class="link-dotted"
+        >
+          wallflower
+        </a>
+        . And Earnesty speaks to how I approach things since I believe to be one
+        of the core values in great people. <i>An Earnest Wallflower</i>,
+        therefore, is the name I have given to my blog.
+        <br /> I write about a variety of things - computer science, art, music,
+        etc - everything that occupies my days. I really do hope you will them
+        interesting and, if am lucky, resonating.
+      </p>
     </div>
 
     <!-- Filter Control Bar -->
-    <div
-      class="mb-6 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between border-b border-[#2D3033] pb-6"
-    >
+    <div class="mb-6 flex flex-col sm:flex-row sm:flex-wrap gap-3 items-start sm:items-center justify-between border-b border-[#2D3033] pb-6">
       <!-- Left side: Text Search Input Group -->
-      <div class="flex items-center gap-2 w-full sm:w-72">
+      <div class="flex items-center gap-2 w-full sm:flex-1 sm:min-w-[180px]">
         <input
           type="text"
           id="article-search-input"
@@ -64,7 +115,60 @@ function formatDate(date: Date) {
       </div>
 
       <!-- Right side: Dropdown & Sort Button Group -->
-      <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto z-30">
+      <div class="flex flex-col sm:flex-row sm:flex-wrap gap-3 w-full sm:w-auto z-30">
+        <!-- Month Select Dropdown -->
+        <div class="relative inline-block text-left w-full sm:w-auto">
+          <button
+            id="month-dropdown-btn"
+            type="button"
+            class="btn-secondary w-full sm:w-auto flex items-center justify-between gap-1.5 whitespace-nowrap"
+          >
+            <span>Month</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2.5"
+              stroke="currentColor"
+              class="w-3.5 h-3.5 transition-transform duration-200"
+              id="month-dropdown-chevron"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M19.5 8.25l-7.5 7.5-7.5-7.5"
+              ></path>
+            </svg>
+          </button>
+
+          <div
+            id="month-dropdown-menu"
+            class="hidden absolute right-0 sm:left-auto mt-2 w-full sm:w-64 rounded-md bg-[#161616] border border-[#2D3033] shadow-lg focus:outline-none p-2 z-40"
+          >
+            <div class="border-b border-[#2D3033] pb-2 mb-1">
+              <input
+                type="text"
+                id="month-search-input"
+                placeholder="Search months..."
+                class="w-full px-3 py-2 text-base rounded bg-[#202020] border border-[#2D3033] text-slate-200 placeholder-slate-500 focus:outline-none focus:border-slate-500"
+              />
+            </div>
+            <div class="py-1 max-h-60 overflow-y-auto" role="menu">
+              {allMonths.map(({ key, label }) => (
+                <button
+                  type="button"
+                  class="dropdown-month-option block w-full text-left px-4 py-2.5 text-base text-slate-300 hover:bg-[#202020] hover:text-slate-100 transition-colors"
+                  role="menuitem"
+                  data-month={key}
+                  data-month-label={label}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
         <!-- Tags Select Dropdown -->
         <div class="relative inline-block text-left w-full sm:w-auto">
           <button
@@ -84,7 +188,8 @@ function formatDate(date: Date) {
               <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+                d="M19.5 8.25l-7.5 7.5-7.5-7.5"
+              ></path>
             </svg>
           </button>
 
@@ -101,17 +206,15 @@ function formatDate(date: Date) {
               />
             </div>
             <div class="py-1 max-h-60 overflow-y-auto" role="menu">
-              {
-                allTags.map((tag) => (
-                  <button
-                    class="dropdown-tag-option block w-full text-left px-4 py-2.5 text-base text-slate-300 hover:bg-[#202020] hover:text-slate-100 transition-colors"
-                    role="menuitem"
-                    data-tag={tag}
-                  >
-                    {tag}
-                  </button>
-                ))
-              }
+              {allTags.map((tag) => (
+                <button
+                  class="dropdown-tag-option block w-full text-left px-4 py-2.5 text-base text-slate-300 hover:bg-[#202020] hover:text-slate-100 transition-colors"
+                  role="menuitem"
+                  data-tag={tag}
+                >
+                  {tag}
+                </button>
+              ))}
             </div>
           </div>
         </div>
@@ -153,7 +256,7 @@ function formatDate(date: Date) {
       class="hidden text-center px-8 py-28 mt-6 border border-dashed border-[#2D3033] rounded-lg"
     >
       <p class="text-slate-400 font-light">
-        No articles match your selected tag filters.
+        No articles match your selected filters.
       </p>
       <button
         id="clear-filters-btn"
@@ -166,48 +269,48 @@ function formatDate(date: Date) {
 
     <!-- Articles List Container -->
     <div id="articles-list" class="flex flex-col">
-      {
-        activePosts.map((post) => {
-          return (
-            <div
-              class="post-list-item relative group border-b border-[#2D3033] last:border-0"
-              data-tags={JSON.stringify(post.data.tags || [])}
-              data-date={post.data.date.getTime()}
-            >
-              <h3 class="list-item-title">
-                <a
-                  href={`/articles/${post.id}`}
-                  class="after:absolute after:inset-0 after:z-0"
-                >
-                  {post.data.title}
-                </a>
-              </h3>
-              <p class="list-item-desc">{post.data.description}</p>
-              <div class="list-item-meta flex-wrap">
-                <span class="text-sm text-slate-500">
-                  {formatDate(post.data.date)}
-                </span>
-                {post.data.tags &&
-                  post.data.tags.map((tag) => (
-                    <a
-                      href={`/articles?tags=${tag}`}
-                      class="relative z-10 select-tag-badge inline-flex items-center px-3.5 py-1.5 rounded-md bg-[#161616] hover:bg-[#202020] text-base text-slate-400 hover:text-slate-200 cursor-pointer transition-colors"
-                      data-tag={tag}
-                    >
-                      {tag}
-                    </a>
-                  ))}
-              </div>
+      {activePosts.map((post) => {
+        return (
+          <div
+            class="post-list-item relative group border-b border-[#2D3033] last:border-0"
+            data-tags={JSON.stringify(post.data.tags || [])}
+            data-date={post.data.date.getTime()}
+            data-month={getMonthKey(post.data.date)}
+          >
+            <h3 class="list-item-title">
+              <a
+                href={`/articles/${post.id}`}
+                class="after:absolute after:inset-0 after:z-0"
+              >
+                {post.data.title}
+              </a>
+            </h3>
+            <p class="list-item-desc">{post.data.description}</p>
+            <div class="list-item-meta flex-wrap">
+              <span class="text-sm text-slate-500">
+                {formatDate(post.data.date)}
+              </span>
+              {post.data.tags &&
+                post.data.tags.map((tag) => (
+                  <a
+                    href={`/articles?tags=${tag}`}
+                    class="relative z-10 select-tag-badge inline-flex items-center px-3.5 py-1.5 rounded-md bg-[#161616] hover:bg-[#202020] text-base text-slate-400 hover:text-slate-200 cursor-pointer transition-colors"
+                    data-tag={tag}
+                  >
+                    {tag}
+                  </a>
+                ))}
             </div>
-          );
-        })
-      }
+          </div>
+        );
+      })}
     </div>
   </section>
 
   <!-- Client-side Interactive Filter Script -->
   <script>
     let activeTags: string[] = [];
+    let activeMonths: string[] = [];
     let searchQuery = "";
     let sortOrder = "desc";
 
@@ -221,6 +324,17 @@ function formatDate(date: Date) {
     const dropdownOptions = document.querySelectorAll(".dropdown-tag-option");
     const tagSearchInput = document.getElementById(
       "tag-search-input",
+    ) as HTMLInputElement | null;
+    const monthDropdownBtn = document.getElementById("month-dropdown-btn");
+    const monthDropdownMenu = document.getElementById("month-dropdown-menu");
+    const monthDropdownChevron = document.getElementById(
+      "month-dropdown-chevron",
+    );
+    const monthDropdownOptions = document.querySelectorAll(
+      ".dropdown-month-option",
+    );
+    const monthSearchInput = document.getElementById(
+      "month-search-input",
     ) as HTMLInputElement | null;
     const activeTagsContainer = document.getElementById(
       "active-tags-container",
@@ -241,7 +355,18 @@ function formatDate(date: Date) {
 
       const tagsParam = params.get("tags");
       activeTags = tagsParam
-        ? tagsParam.split(",").map((t) => t.trim().toLowerCase())
+        ? tagsParam
+            .split(",")
+            .map((t) => t.trim().toLowerCase())
+            .filter(Boolean)
+        : [];
+
+      const monthParam = params.get("month");
+      activeMonths = monthParam
+        ? monthParam
+            .split(",")
+            .map((m) => m.trim().toLowerCase())
+            .filter(Boolean)
         : [];
 
       const qParam = params.get("q");
@@ -263,6 +388,9 @@ function formatDate(date: Date) {
       if (activeTags.length > 0) {
         params.set("tags", activeTags.join(","));
       }
+      if (activeMonths.length > 0) {
+        params.set("month", activeMonths.join(","));
+      }
       if (searchQuery) {
         params.set("q", searchQuery);
       }
@@ -276,8 +404,17 @@ function formatDate(date: Date) {
       window.history.pushState({}, "", newQuery);
     }
 
+    function closeDropdown(
+      menu: HTMLElement | null,
+      chevron: HTMLElement | null,
+    ) {
+      menu?.classList.add("hidden");
+      chevron?.classList.remove("rotate-180");
+    }
+
     function toggleDropdown() {
       if (!dropdownMenu || !dropdownChevron) return;
+      closeDropdown(monthDropdownMenu, monthDropdownChevron);
       const isHidden = dropdownMenu.classList.toggle("hidden");
       if (isHidden) {
         dropdownChevron.classList.remove("rotate-180");
@@ -295,18 +432,48 @@ function formatDate(date: Date) {
       }
     }
 
+    function toggleMonthDropdown() {
+      if (!monthDropdownMenu || !monthDropdownChevron) return;
+      closeDropdown(dropdownMenu, dropdownChevron);
+      const isHidden = monthDropdownMenu.classList.toggle("hidden");
+      if (isHidden) {
+        monthDropdownChevron.classList.remove("rotate-180");
+      } else {
+        monthDropdownChevron.classList.add("rotate-180");
+        if (monthSearchInput) {
+          monthSearchInput.value = "";
+        }
+        monthDropdownOptions.forEach((opt) => {
+          (opt as HTMLElement).style.display = "";
+        });
+        if (monthSearchInput) {
+          setTimeout(() => monthSearchInput.focus(), 50);
+        }
+      }
+    }
+
     document.addEventListener("click", (e) => {
-      if (!dropdownBtn || !dropdownMenu || !dropdownChevron) return;
+      const target = e.target as Node;
       if (
-        !dropdownBtn.contains(e.target as Node) &&
-        !dropdownMenu.contains(e.target as Node)
+        dropdownBtn &&
+        dropdownMenu &&
+        !dropdownBtn.contains(target) &&
+        !dropdownMenu.contains(target)
       ) {
-        dropdownMenu.classList.add("hidden");
-        dropdownChevron.classList.remove("rotate-180");
+        closeDropdown(dropdownMenu, dropdownChevron);
+      }
+      if (
+        monthDropdownBtn &&
+        monthDropdownMenu &&
+        !monthDropdownBtn.contains(target) &&
+        !monthDropdownMenu.contains(target)
+      ) {
+        closeDropdown(monthDropdownMenu, monthDropdownChevron);
       }
     });
 
     dropdownBtn?.addEventListener("click", toggleDropdown);
+    monthDropdownBtn?.addEventListener("click", toggleMonthDropdown);
 
     tagSearchInput?.addEventListener("input", () => {
       if (!tagSearchInput) return;
@@ -316,6 +483,22 @@ function formatDate(date: Date) {
         if (!tag) return;
         const cleanTag = tag.toLowerCase();
         if (cleanTag.includes(query)) {
+          (option as HTMLElement).style.display = "";
+        } else {
+          (option as HTMLElement).style.display = "none";
+        }
+      });
+    });
+
+    monthSearchInput?.addEventListener("input", () => {
+      if (!monthSearchInput) return;
+      const query = monthSearchInput.value.toLowerCase().trim();
+      monthDropdownOptions.forEach((option) => {
+        const label = (
+          option.getAttribute("data-month-label") || ""
+        ).toLowerCase();
+        const key = (option.getAttribute("data-month") || "").toLowerCase();
+        if (label.includes(query) || key.includes(query)) {
           (option as HTMLElement).style.display = "";
         } else {
           (option as HTMLElement).style.display = "none";
@@ -334,6 +517,12 @@ function formatDate(date: Date) {
           itemTags.map((t) => t.toLowerCase()).includes(tag),
         );
 
+        const itemMonth = (
+          article.getAttribute("data-month") || ""
+        ).toLowerCase();
+        const matchesMonth =
+          activeMonths.length === 0 || activeMonths.includes(itemMonth);
+
         const titleText =
           article
             .querySelector(".list-item-title")
@@ -347,7 +536,7 @@ function formatDate(date: Date) {
           titleText.includes(searchQuery) ||
           descText.includes(searchQuery);
 
-        if (matchesTags && matchesQuery) {
+        if (matchesTags && matchesMonth && matchesQuery) {
           article.style.display = "";
           visibleCount++;
         } else {
@@ -382,6 +571,36 @@ function formatDate(date: Date) {
       renderActivePills();
       updateSortButtonUI();
       updateDropdownUI();
+      updateMonthDropdownUI();
+    }
+
+    function updateMonthDropdownUI() {
+      monthDropdownOptions.forEach((option) => {
+        const key = (option.getAttribute("data-month") || "").toLowerCase();
+        const label = option.getAttribute("data-month-label") || key;
+        const isActive = activeMonths.includes(key);
+
+        if (isActive) {
+          option.classList.add("bg-[#202020]", "text-slate-100", "font-medium");
+          option.textContent = `✓ ${label}`;
+        } else {
+          option.classList.remove(
+            "bg-[#202020]",
+            "text-slate-100",
+            "font-medium",
+          );
+          option.textContent = label;
+        }
+      });
+    }
+
+    function getMonthDisplayLabel(key: string) {
+      for (const option of monthDropdownOptions) {
+        if ((option.getAttribute("data-month") || "").toLowerCase() === key) {
+          return option.getAttribute("data-month-label") || key;
+        }
+      }
+      return key;
     }
 
     function updateDropdownUI() {
@@ -409,7 +628,11 @@ function formatDate(date: Date) {
     function renderActivePills() {
       if (!activeTagsContainer) return;
 
-      if (activeTags.length === 0 && !searchQuery) {
+      if (
+        activeTags.length === 0 &&
+        activeMonths.length === 0 &&
+        !searchQuery
+      ) {
         activeTagsContainer.classList.add("hidden");
         activeTagsContainer.innerHTML = "";
         return;
@@ -417,6 +640,29 @@ function formatDate(date: Date) {
 
       activeTagsContainer.classList.remove("hidden");
       activeTagsContainer.innerHTML = "";
+
+      activeMonths.forEach((monthKey) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className =
+          "group relative z-10 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-md bg-[#161616] hover:bg-[#202020] text-base text-slate-400 hover:text-slate-200 cursor-pointer transition-colors";
+
+        const text = document.createElement("span");
+        text.textContent = getMonthDisplayLabel(monthKey);
+        pill.appendChild(text);
+
+        const close = document.createElement("span");
+        close.className =
+          "text-lg leading-none text-slate-500 group-hover:text-slate-300 transition-colors";
+        close.textContent = "×";
+        pill.appendChild(close);
+
+        pill.addEventListener("click", () => {
+          removeMonthFilter(monthKey);
+        });
+
+        activeTagsContainer.appendChild(pill);
+      });
 
       activeTags.forEach((tag) => {
         const pill = document.createElement("button");
@@ -498,6 +744,37 @@ function formatDate(date: Date) {
       applyFiltersAndSort();
     }
 
+    function addMonthFilter(monthKey: string) {
+      const cleanMonth = monthKey.trim().toLowerCase();
+      if (cleanMonth && !activeMonths.includes(cleanMonth)) {
+        activeMonths.push(cleanMonth);
+        updateUrlParams();
+        applyFiltersAndSort();
+      }
+    }
+
+    function removeMonthFilter(monthKey: string) {
+      const cleanMonth = monthKey.trim().toLowerCase();
+      activeMonths = activeMonths.filter((m) => m !== cleanMonth);
+      updateUrlParams();
+      applyFiltersAndSort();
+    }
+
+    monthDropdownOptions.forEach((option) => {
+      option.addEventListener("click", () => {
+        const monthKey = option.getAttribute("data-month");
+        if (monthKey) {
+          const cleanMonth = monthKey.trim().toLowerCase();
+          if (activeMonths.includes(cleanMonth)) {
+            removeMonthFilter(cleanMonth);
+          } else {
+            addMonthFilter(cleanMonth);
+          }
+          closeDropdown(monthDropdownMenu, monthDropdownChevron);
+        }
+      });
+    });
+
     dropdownOptions.forEach((option) => {
       option.addEventListener("click", (e) => {
         if (!dropdownMenu || !dropdownChevron) return;
@@ -534,6 +811,7 @@ function formatDate(date: Date) {
 
     clearFiltersBtn?.addEventListener("click", () => {
       activeTags = [];
+      activeMonths = [];
       searchQuery = "";
       if (articleSearchInput) {
         articleSearchInput.value = "";

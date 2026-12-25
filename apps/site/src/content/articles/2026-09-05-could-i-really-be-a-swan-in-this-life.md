@@ -2,7 +2,7 @@
 title: "Could I really be a Swan in this life?"
 description: "Symbolism"
 date: 2026-09-05
-tags: ["aspirations"]
+tags: ["literature-philosophy"]
 draft: false
 ---
 

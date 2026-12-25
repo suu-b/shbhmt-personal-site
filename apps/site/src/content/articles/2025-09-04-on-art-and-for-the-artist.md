@@ -2,7 +2,7 @@
 title: "On Art and for the Artist"
 description: "My meditation on art and a condolence to myself for yet another rejection from a journal"
 date: 2025-09-04
-tags: ["meditation"]
+tags: ["literature-philosophy"]
 draft: false
 ---
 

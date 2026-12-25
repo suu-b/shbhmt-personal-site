@@ -1,0 +1,170 @@
+[
+  {
+    "book": "The Diary of a Young Girl",
+    "date": "2024-01-01",
+    "author": "Anne Frank",
+    "link": "https://en.wikipedia.org/wiki/The_Diary_of_a_Young_Girl"
+  },
+  {
+    "book": "Republic",
+    "date": "2024-01-01",
+    "author": "Plato",
+    "link": "https://en.wikipedia.org/wiki/Republic_(Plato)"
+  },
+  {
+    "book": "Civilization: The West and the Rest",
+    "date": "2024-01-01",
+    "author": "Niall Ferguson",
+    "link": "https://www.goodreads.com/book/show/10475421-civilization"
+  },
+  {
+    "book": "The Epic of Gilgamesh",
+    "date": "2024-01-01",
+    "author": "Anonymous",
+    "link": "https://en.wikipedia.org/wiki/Epic_of_Gilgamesh"
+  },
+  {
+    "book": "The Prince",
+    "date": "2024-01-01",
+    "author": "Niccolò Machiavelli",
+    "link": "https://en.wikipedia.org/wiki/The_Prince"
+  },
+  {
+    "book": "A Hero of Our Time",
+    "date": "2024-01-01",
+    "author": "Mikhail Lermontov",
+    "link": "https://en.wikipedia.org/wiki/A_Hero_of_Our_Time"
+  },
+  {
+    "book": "Beyond Good and Evil",
+    "date": "2024-01-01",
+    "author": "Friedrich Nietzsche",
+    "link": "https://en.wikipedia.org/wiki/Beyond_Good_and_Evil"
+  },
+  {
+    "book": "Pythagoras",
+    "date": "2025-01-01",
+    "author": "Kitty Ferguson",
+    "link": "https://kitty-ferguson.com/pythagoras/"
+  },
+  {
+    "book": "Love, Life, Goethe: Lessons of the Imagination from the Great German Poet",
+    "date": "2025-01-01",
+    "author": "John Armstrong",
+    "link": "https://www.goodreads.com/book/show/101478.Love_Life_Goethe"
+  },
+  {
+    "book": "Godaan",
+    "date": "2025-01-01",
+    "author": "Premchand",
+    "link": "https://en.wikipedia.org/wiki/Godaan"
+  },
+  {
+    "book": "Endymion",
+    "date": "2025-01-01",
+    "author": "John Keats",
+    "link": "https://en.wikipedia.org/wiki/Endymion_(poem)"
+  },
+  {
+    "book": "The Prophet",
+    "date": "2025-01-01",
+    "author": "Kahlil Gibran",
+    "link": "https://en.wikipedia.org/wiki/The_Prophet_(book)"
+  },
+  {
+    "book": "Wings of Fire",
+    "date": "2025-01-01",
+    "author": "APJ Abdul Kalam",
+    "link": "https://en.wikipedia.org/wiki/Wings_of_Fire"
+  },
+  {
+    "book": "Notes From Underground",
+    "date": "2025-01-01",
+    "author": "Fyodor Dostoevsky",
+    "link": "https://en.wikipedia.org/wiki/Notes_from_Underground"
+  },
+  {
+    "book": "The Witch of Portobello",
+    "date": "2026-12-01",
+    "author": "Paulo Coelho",
+    "link": "https://en.wikipedia.org/wiki/The_Witch_of_Portobello"
+  },
+  {
+    "book": "The Perks of Being a Wallflower",
+    "date": "2026-10-01",
+    "author": "Stephen Chbosky",
+    "link": "https://en.wikipedia.org/wiki/The_Perks_of_Being_a_Wallflower"
+  },
+  {
+    "book": "Jane Eyre",
+    "date": "2026-12-01",
+    "author": "Charlotte Brontë",
+    "link": "https://en.wikipedia.org/wiki/Jane_Eyre"
+  },
+  {
+    "book": "The Picture of Dorian Gray",
+    "date": "2026-12-01",
+    "author": "Oscar Wilde",
+    "link": "https://en.wikipedia.org/wiki/The_Picture_of_Dorian_Gray"
+  },
+  {
+    "book": "By the River Piedra I sat down and wept",
+    "date": "2026-05-01",
+    "author": "Paulo Coelho",
+    "link": "https://en.wikipedia.org/wiki/By_the_River_Piedra_I_Sat_Down_and_Wept"
+  },
+  {
+    "book": "Winner Stands Alone",
+    "date": "2022-01-01",
+    "author": "Paulo Coelho",
+    "link": "https://en.wikipedia.org/wiki/Winner_Stands_Alone"
+  },
+  {
+    "book": "The Sands of Time",
+    "date": "2022-01-01",
+    "author": "Sidney Sheldon",
+    "link": "https://en.wikipedia.org/wiki/The_Sands_of_Time_(Sheldon_novel)"
+  },
+  {
+    "book": "Brida",
+    "date": "2022-01-01",
+    "author": "Paulo Coelho",
+    "link": "https://en.wikipedia.org/wiki/Brida"
+  },
+  {
+    "book": "The Devil and Miss Prym",
+    "date": "2022-01-01",
+    "author": "Paulo Coelho",
+    "link": "https://en.wikipedia.org/wiki/The_Devil_and_Miss_Prym"
+  },
+  {
+    "book": "The Alchemist",
+    "date": "2022-01-01",
+    "author": "Paulo Coelho",
+    "link": "https://en.wikipedia.org/wiki/The_Alchemist"
+  },
+  {
+    "book": "The Spy",
+    "date": "2022-01-01",
+    "author": "Paulo Coelho",
+    "link": "https://www.goodreads.com/book/show/30686326-the-spy"
+  },
+  {
+    "book": "The Zahir",
+    "date": "2022-01-01",
+    "author": "Paulo Coelho",
+    "link": "https://en.wikipedia.org/wiki/The_Zahir"
+  },
+  {
+    "book": "Inferno",
+    "date": "2022-01-01",
+    "author": "Dan Brown",
+    "link": "https://en.wikipedia.org/wiki/Inferno_(Brown_novel)"
+  },
+  {
+    "book": "The Lost Symbol",
+    "date": "2022-01-01",
+    "author": "Dan Brown",
+    "link": "https://en.wikipedia.org/wiki/The_Lost_Symbol"
+  }
+]
