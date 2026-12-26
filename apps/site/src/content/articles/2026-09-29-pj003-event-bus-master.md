@@ -1,7 +1,7 @@
 ---
 title: "PJ003 - Event Bus - Master"
 description: "A better, more rich, decoupled approach to the problem"
-date: 2026-12-29
+date: 2026-09-29
 tags: ["computer-science"]
 draft: false
 ---
