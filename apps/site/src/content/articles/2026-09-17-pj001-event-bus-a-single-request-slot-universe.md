@@ -19,9 +19,11 @@ A quick LLM interaction pointed me towards Redis pubsub for the publishing mecha
 
 This resulted in the first checkpoint: 
 
-##  A Single Request-Slot Universe
+###  A Single Request-Slot Universe
  I leveraged the multiprocessing library of Python to spin up a distributed system in the project. Servers (Workers) and Clients were all different Python processes. A Client could put their request in a single global slot; once filled, every server will be notified. Some of them would ignore the request, others would show interest. Only one will be able to claim it and proceed further.
 
 This was a first step and actually a naive approach. Consequently, there were many issues. The major issue was that no other client could put their request until the slot was empty. In other words, No Multi-user support.
+
+<br/>
 
 The easiest way to achieve this would be to add an illusion to end clients that they are actually making requests simultaneously. 

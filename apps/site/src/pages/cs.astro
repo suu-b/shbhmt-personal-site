@@ -276,14 +276,14 @@ const archiveMonths: ArchiveMonth[] = Array.from(monthBuckets.entries())
                       </div>
                     )}
                   {project.data.description && (
-                    <p class="text-base text-slate-400 leading-relaxed font-light">
+                    <p class="text-lg text-slate-400 leading-relaxed font-light">
                       {project.data.description}
                     </p>
                   )}
                   <div class="flex flex-col gap-2 mt-1">
                     <a
                       href={`/projects/${project.id}`}
-                      class="text-base text-slate-300 hover:text-slate-100 link-dotted w-fit transition-colors"
+                      class="text-lg text-slate-300 hover:text-slate-100 link-dotted w-fit transition-colors"
                     >
                       View Project Journal
                     </a>
